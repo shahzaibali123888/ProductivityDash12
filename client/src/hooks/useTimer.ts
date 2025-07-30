@@ -5,17 +5,25 @@ interface UseTimerProps {
   focusDuration?: number;
   breakDuration?: number;
   onComplete?: () => void;
+  alarmSoundUrl?: string;
 }
 
 export function useTimer({ 
   focusDuration = 25, 
   breakDuration = 5, 
-  onComplete 
+  onComplete,
+  alarmSoundUrl = '/alarm.mp3',
 }: UseTimerProps = {}) {
   const [mode, setMode] = useState<TimerMode>('idle');
   const [timeLeft, setTimeLeft] = useState(focusDuration * 60);
   const [isRunning, setIsRunning] = useState(false);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  // Initialize audio element
+  useEffect(() => {
+    audioRef.current = new Audio(alarmSoundUrl);
+  }, [alarmSoundUrl]);
 
   const formatTime = useCallback((seconds: number) => {
     const mins = Math.floor(seconds / 60);
@@ -61,6 +69,9 @@ export function useTimer({
         setTimeLeft((prev) => {
           if (prev <= 1) {
             setIsRunning(false);
+            if (audioRef.current) {
+              audioRef.current.play().catch(() => {});
+            }
             onComplete?.();
             return 0;
           }

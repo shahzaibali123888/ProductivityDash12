@@ -1,6 +1,7 @@
 import React from 'react';
 import { Note } from '@/types';
 import { NoteCard } from './NoteCard';
+import { StickyNote } from 'lucide-react';
 
 interface NotesListProps {
   notes: Note[];
