@@ -1,0 +1,389 @@
+🧠 Purpose
+Build a responsive and interactive Productivity Dashboard that includes four core tools:
+Task Manager
+
+
+Notes App
+
+
+Pomodoro Focus Timer
+
+
+Habit Tracker
+
+
+All data should persist in the browser's localStorage. This project is front-end only and must be built in React, using best practices.
+
+👥 Users
+Single user app (no login)
+
+
+Data is user-specific and stored locally on their browser
+🧩 Application Modules & Pages
+
+🏠 1. Dashboard (Home Page)
+Route: /
+Purpose:
+Gives a summarized view of the user’s productivity stats.
+
+
+Requirements:
+Display:
+
+
+🧾 Number of tasks due today
+
+
+✅ Number of completed tasks this week
+
+
+⏱️ Number of focus sessions completed today
+
+
+📅 Number of habits marked today
+
+
+Cards or widgets layout
+
+
+Navigation buttons to go to /tasks, /notes, /focus-timer, /habits
+
+
+Light/Dark mode toggle
+
+
+
+✅ 2. Task Manager
+Route: /tasks
+Purpose:
+ Create and manage daily/weekly tasks with due dates and priority levels.
+Functionality:
+Create a task with:
+
+
+Title (required)
+
+
+Description (optional)
+
+
+Due date (date picker, required)
+
+
+Priority: Low, Medium, High (radio buttons)
+
+
+Status: Pending or Completed
+
+
+Display list of tasks grouped by:
+
+
+Today
+
+
+Upcoming
+
+
+Completed
+
+
+Filters: show All, Today, Completed
+
+
+Sorting: by due date or priority
+
+
+Edit/Delete tasks
+
+
+Mark task as complete
+
+
+Save everything in localStorage
+
+
+Bonus: drag-and-drop reorder tasks within a group
+
+
+Validation:
+Title is required, 3–60 characters
+
+
+Due date must be today or future
+
+
+Priority is required
+
+
+
+📝 3. Notes App
+Route: /notes
+Purpose:
+ Write, edit, delete, and search notes.
+Functionality:
+Create a note with:
+
+
+Title (required)
+
+
+Content (multiline)
+
+
+Tags (comma-separated or list)
+
+
+Edit or delete a note
+
+
+Display notes in cards or list format
+
+
+Search notes by:
+
+
+Title
+
+
+Tag
+
+
+Option to mark “favorite” notes
+
+
+Sorting: newest/oldest first
+
+
+Store everything in localStorage
+
+
+Optional: support markdown formatting (e.g. react-markdown)
+
+
+Validation:
+Title required, max 50 characters
+
+
+Content min 10 characters
+
+
+
+⏱️ 4. Pomodoro Timer
+Route: /focus-timer
+Purpose:
+ Use a 25-min Pomodoro timer to stay focused.
+Functionality:
+Timer: 25 mins (focus), 5 mins (break)
+
+
+Start, Pause, Reset
+
+
+Visual countdown (clock UI)
+
+
+Show how many Pomodoro cycles completed today
+
+
+Optional: allow custom focus/break durations
+
+
+Play sound on timer complete
+
+
+Add animation on timer completion (e.g. shaking)
+
+
+Implementation:
+Use useEffect and setInterval with useRef
+
+
+Timer state stored only in-memory (no persistence)
+
+
+Reset automatically on app reload
+
+
+
+📊 5. Habit Tracker
+Route: /habits
+Purpose:
+ Track daily or weekly habits (like drinking water, working out).
+Functionality:
+Add a habit with:
+
+
+Title (required)
+
+
+Frequency: Daily / Weekly
+
+
+For each day:
+
+
+Checkbox or button to mark habit as completed
+
+
+Track streaks (e.g., 3 days in a row)
+
+
+Show calendar-like grid:
+
+
+X-axis: Days (Mon–Sun)
+
+
+Y-axis: Habits
+
+
+Show streak count next to habit
+
+
+Edit or delete habits
+
+
+Persist habit data in localStorage
+
+
+Validation:
+Title required, max 30 characters
+
+
+
+💾 Data Persistence
+Every module (tasks, notes, habits) must persist data in localStorage.
+
+
+On refresh or browser restart, user should see their latest data.
+
+
+Use consistent storage keys:
+
+
+tasks, notes, habits, pomodoroStats
+
+
+
+🧠 Core React Concepts Required
+Concept
+Must be Applied In
+JSX & Components
+All modules
+useState, useEffect
+All modules
+useRef
+Timer
+useReducer
+Notes or Task manager
+useContext or Zustand
+Global theme, statistics
+Custom Hooks
+useLocalStorage, usePomodoro, etc.
+Routing
+Page-level and nested routing
+Form Validation
+react-hook-form + zod for all forms
+Memoization
+List rendering, derived state
+Lazy Loading
+Load heavy components like Timer conditionally
+Animations
+Transitions between pages and on state change
+Reusability
+Reuse Input, Button, Modal, Card, Toast components
+Accessibility
+Keyboard support, ARIA roles where needed
+
+
+🎨 UI & UX Requirements
+Use Tailwind CSS or shadcn/ui for styling
+
+
+Responsive design (mobile, tablet, desktop)
+
+
+Light/Dark mode toggle
+
+
+Use toast notifications for:
+
+
+Task completed
+
+
+Note added
+
+
+Habit streak achieved
+
+
+Show loading spinners for time-consuming tasks (simulated)
+
+
+
+🗂 Suggested Folder Structure
+less
+CopyEdit
+src/
+├── components/         // Reusable UI components (Button, Card, Modal)
+├── features/           // Feature modules (tasks, notes, habits, timer)
+│   ├── tasks/
+│   ├── notes/
+│   ├── habits/
+│   └── timer/
+├── hooks/              // Custom hooks (e.g., useLocalStorage)
+├── contexts/           // Global context providers (theme, stats)
+├── utils/              // Utility functions (date formatting, etc.)
+├── styles/             // Tailwind or global CSS
+├── App.tsx
+└── main.tsx
+
+
+🗓 Suggested Development Timeline (14 Days)
+Day
+Task
+1
+Setup project, routing, layout, theme toggle
+2–4
+Build Tasks module
+5–6
+Build Notes module
+7
+Build Pomodoro Timer
+8–9
+Build Habit Tracker
+10
+Dashboard overview with stats
+11
+Form validations, toasts
+12
+Light/dark mode, animations
+13
+Manual testing, polish, responsive tweaks
+14
+Final demo & walkthrough 🎉
+
+
+✅ Deliverables
+Fully functional responsive React SPA
+
+
+Four working modules
+
+
+Data persisted in localStorage
+
+
+All routes connected via sidebar or header
+
+
+Clean and reusable codebase
+
+
+GitHub repo with README
+
+
+Optional: live deployed version on Vercel/Netlify
+
