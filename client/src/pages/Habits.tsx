@@ -39,7 +39,7 @@ export default function Habits() {
   }, [habitCompletions, dailyHabits, todayString]);
 
   const weekStats = useMemo(() => {
-    const weekDates = [];
+    const weekDates: string[] = [];
     const today = new Date();
     for (let i = 0; i < 7; i++) {
       const date = new Date(today);
